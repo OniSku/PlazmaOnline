@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --color-canvas: #F4F6F8;
+  --color-surface: #FFFFFF;
+  --color-subtle: #EEF2F5;
+  --color-border: #D7DEE5;
+  --color-border-strong: #BCC6D0;
+  --color-ink: #111827;
+  --color-ink-secondary: #4B5563;
+  --color-ink-muted: #5B6675;
+  --color-accent: #1E4D6B;
+  --color-accent-hover: #163A51;
+  --color-accent-soft: #EBF2F7;
+
+  --color-matched-bg: #ECFDF5;
+  --color-matched-text: #047857;
+  --color-matched-border: #A7F3D0;
+
+  --color-pending-bg: #FFFBEB;
+  --color-pending-row: #FFFDF5;
+  --color-pending-text: #92400E;
+  --color-pending-border: #FDE68A;
+  --color-pending-accent: #B45309;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+  }
+
+  button,
+  a,
+  [role="button"] {
+    outline-color: var(--color-accent);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Smooth drawer & toast transitions (transform + opacity only) */
+.drawer-backdrop-enter-active,
+.drawer-backdrop-leave-active {
+  transition: opacity 180ms ease-out;
+}
+.drawer-backdrop-enter-from,
+.drawer-backdrop-leave-to {
+  opacity: 0;
+}
+
+.drawer-panel-enter-active,
+.drawer-panel-leave-active {
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.drawer-panel-enter-from,
+.drawer-panel-leave-to {
+  transform: translateX(100%);
+}
+
+.toast-enter-active,
+.toast-leave-active {
+  transition: opacity 160ms ease-out, transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.toast-enter-from,
+.toast-leave-to {
+  opacity: 0;
+  transform: translateY(8px);
+}
